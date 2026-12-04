@@ -1,0 +1,139 @@
+\vspace{0.3cm}
+\parbox{0.7\textwidth}{
+    \begin{description}
+        \item[O modelo.] Supõe que temos uma particula no origem da reta cujo movemento obedece as seguintes reglas:  
+    \end{description}
+\vspace{0.3cm}
+\begin{enumerate}[left = 0.8cm] 
+    \item[(R1)] Se move ao paso \(h>0\) por unidade de tempo \(\tau\). 
+    \item[(R2)] O paso pode ser a esquerda ou direita com mesma probabilidade \(\rho = 1/2\) que não depende dos pasos anteriores. 
+\end{enumerate} 
+}
+
+\begin{tikzpicture}[overlay, scale = 0.9, shift= {(12cm, 0.5cm)}]
+    \draw[<->, thick] (1,0) --  (5,0) node[right, yshift = 0.4cm] {\small$\R$};
+    \draw[gray, dashed ] (2,0) --  (2,2) node[left, xshift = 0cm] {\small$t$};
+    \draw[gray, dashed ] (4,0) --  (4,2) node[right, xshift = 0cm] {\small\(t + \tau\)};
+    \filldraw[gray] (2,0) circle (2pt) node[below, xshift= 0cm, yshift = -0.2cm] {\small\textcolor{black}{$x$}}; 
+    \filldraw (4,0) circle (2pt) node[below, xshift= 0cm, yshift = -0.2cm] {\small$x+h$}; 
+    \draw[->] (2.2,0.3) arc (160:20:0.8cm) node[midway, xshift= 0cm, yshift = 0.5cm] {\small$1/2$}; 
+\end{tikzpicture}
+
+\vspace{0.2cm}A nossa tarea é encontrar uma função \(\rho(x,t)\) que dei a probabilidade de encontrar à particula na posição \(x\) num instante \(t = N \tau \).  
+
+\begin{description}
+    \item[Dedução da equação.] Se \(k := \#\) de pasos dados a direita, reinterpretarmos a probabilidade,
+    %Supõe que após de \(N\) passos a particula tá em \(x = mh\), pra algúm \(m \in \mathbb{Z}\).    
+\end{description}
+\[\rho(x,t) = \rho_k = \frac{\# \text{ $N$-caminos com $k$ pasos a direita}}{ \# \text{ $N$-caminos totais}} = \binom{N}{k}\cdot \frac{1}{2^{N}}.\] 
+Na procura de tornar o problema continuo, precisamos fazer \(h, \tau \to 0\) sém colapsar o modelo, coisa que conseguimos se respetarmos o primeiro e segundo momento \cite[Definição 2.6]{lb}. %\footnote{Queremos variança \(\operatorname{Var}(x) = \sigma^2 = \esp[x^2]-\esp[x]^2\) (distancia promedio do origen) constante.} 
+
+Dado o \cite[Teorema 2.7]{lb}, basta-nos só determinar \(\esp[k]\) e \(\esp[k^2]\), pra isso usamos a função \(G(k)\) dada pela \cite[Definição 2.9]{lb} e também o \cite[Teorema 2.12]{lb}, assim,   
+%\vspace{-0.3cm}
+%\begin{equation} \label{eq:1}
+%    \begin{cases}
+%        \esp[x] = \esp[mh] = \esp[m]h \\ 
+%        \esp[x^2] = \esp[(mh)^2] = \esp[m^2] h^2  
+%    \end{cases}. 
+%\end{equation}
+%{\small 
+    %\[
+    %    G(s) = \frac{1}{2^N} \sum^N \rho_k s^{k} = \left(\frac{1+s}{2}\right)^N\Rightarrow \ G^{(1)}(1) = \frac{N}{2}, \ G^{(2)}(1) = \frac{N(N-1)}{4}. 
+    %\] }
+\[\begin{cases}
+    \esp[k] = G^{(1)} = \frac{N}{2} \ \ &\Rightarrow \ \ \esp[x] = \esp[m]h=  0\\ 
+    \esp[k^2] = G^{(2)}(1) - G^{(1)}(1) = \frac{N(N+1)}{4} \ \ &\Rightarrow \ \ \esp[x^2]= \esp[m^2]h^2 = \sigma^2 = Nh^2
+\end{cases}\]
+Lembrando que \(N = t/\tau\), a condição na variança tá nós dizendo que temos dilatação parabolica do espaço-tempo, justo como na nossa procura da solução fundamental vista em aula. Agora, segue do \cite[Teorema 1.4]{lb} e da formula de Taylor em \(x \) e \(\tau\) que,
+\begin{equation} \label{eq:2}
+    \begin{cases}\rho(x,t+\tau ) = \frac{1}{2}\rho(x-h,t) + \frac{1}{2}\rho(x+h, t) \\ 
+        \rho(x,0) = \begin{cases}
+        1, \ &\text{se } x = 0\\
+        0, \ &\text{se } x \neq 0
+    \end{cases}\end{cases} \hspace{-0.5cm}\Rightarrow \ \ \rho_t + \sigma|1| = \frac{1}{2}\frac{h^2}{\tau}\rho_{xx} + \sigma\left|\frac{h^2}{\tau}\right|,
+\end{equation}
+isso supondo que \(\rho(x,t) \) seja pelo menos \( C^2_1(\R\times (0, \infty))\). Fazendo \((h,\tau) \to (0,0)\) em (\ref{eq:2}) conseguimos ver que \(h^2 / \tau\) precisa ser constante, digamos \(2D>0\), ficando \(\rho_t - D \rho_{xx} = 0\). 
+  
+\begin{description}
+    \item[Algumas concluções.] O modelo tém solução única \(\rho(x,t) = \Gamma_D(x,t)\), \cite[Definição 2.3]{SS}. Foi aprofundada à naturaleza da \(D\), \emph{coeficiente de difussão}. A particula difunde-se em promedio \(\sqrt{2D}\) e \(\lim_{h  \downarrow  0} h / \tau  = \lim_{h  \downarrow  0} 2D / h = \infty\), \emph{velocidade de propagação infinita}.     
+\end{description}
+
+%\begin{itemize}[label = \(\rightarrow\) \ ]
+    %\demo{\- \centering\(B_{\pm}:= \{\text{Partícula em \(x\pm h\) no tempo \(t\)}\}\sim \rho(B_{\pm}) = \rho(x\pm h, t)\)}
+%    \item  
+%    \item[\(\downarrow\) \ ] Usando Taylor em \(t\), \(x\) e substituindo em (\ref{eq:2}) temos, 
+%    \begin{align*}
+%        \textcolor{gray}{\cancel{\rho(x,t)}} + \rho_t(x,t)\tau + \sigma |\tau| &=  \frac{1}{2}\left(\textcolor{gray}{\cancel{2\rho(x,t)}} + \textcolor{gray}{\bcancel{\rho_x(x,t)h}} - \textcolor{gray}{\bcancel{\rho_x(x,t)h}}+ 2 \cdot \frac{1}{2}\rho_{xx}(x,t)h^2 + \sigma|h^2|\right) \\ 
+%    \end{align*} 
+     %\rho_t(x,t)\tau + \sigma |\tau| = \textcolor{gray}{\cancel{\rho(x,t)}} + \frac{1}{2}\rho_{xx}(x,t)h^2 + \sigma|h^2|\) e multiplicando por \(1/\tau\), chegamos finalmente na expressão, 
+%    Na nossa procura de límite não trivial precisamos que \(\lim_{(h,\tau)\to (0,0)}  h^2 / \tau \) seja constante, digamos \(2D\) pra algúm \(D>0\).
+%    \item Fazendo \(h,\tau \to 0\) obtemos \(\rho_t -D\rho_{xx} = 0\), a equação do calor. Se \(D = 1\), como no \cite[Seç. 2.3]{evans} a gente sabe que temos solução única dada por, 
+%    \[\rho(x,t) = \Phi (x,t) := \frac{1}{\sqrt{4\pi t}} \cdot \exp\left(-\frac{x^2}{4t} \right). \] 
+%\end{itemize}
+    
+%\subsection*{Interpretações importantes}
+
+%No \cite[Cáp. 2]{SS} o autor considera desde o principio a constante que chamamos de \(D\) (\emph{coeficiente de difussão}), e consegui a solução fundamental,    
+%\[\Gamma_{_D}(\x,t) := \frac{1}{\left( 4\pi D t\right)^{n/2}} \cdot \exp\left(- \frac{\|\x\|^2}{4Dt}\right).\]
+
+%\begin{itemize}[label = \(\downarrow\) \ ]
+%    \item Lembrando da equação (\ref{eq:-1}) a gente tinha \(\sigma^2 / t  = h^2 / \tau = 2D\), ou seja, difussão promedio de \(\sqrt{2D}\) por unidade de tempo. Também,  
+%    %\item \(\displaystyle \frac{x^2}{Dt}\) é adimensional, além de invariante por dilatações parabólicas.  
+%    \[\displaystyle \lim_{h\to 0} \ \frac{h}{\tau} = \lim_{h\to 0}\ \frac{2D}{h} \to \infty \equiv \text{Velocidade de propagação infinita}\]  
+%\end{itemize}  
+
+%\subsection*{Brownian Motion $1$-dimensional}
+
+%\- \hrule
+
+%\begin{definition}
+%    Sejam \((\Omega, \Im, P)\) espaço de probabilidade e \(X\) v.a. discreta tomando valores em \(\{x_j\}\subset \R\) enumerável. Então, \(\mathbb{E}[X] := \sum x_j \cdot P(X = x_j)\).
+%\end{definition}
+
+%\begin{definition}
+%    Seja \((\Omega, \Im, P)\) espaço de probabilidade. Uma familia \((X_i)\) de variavéis aleatorias é \emph{independente} se \(\forall (B_{i_j}) \subset \mathcal{B}(\R), \ j\leq m \in \mathbb{Z}_{\geq 0}\), \(P(X_{i_1} \in B_{i_1}, \ldots, X_{i_m} \in B_{i_m}) = \prod^m P (X_{i_j} \in B_{i_j})\).  
+%\end{definition}
+
+%\hypertarget{thmTLC}{}
+%\begin{theorem}[\emph{\textbf{T}eorema do \textbf{L}ímite \textbf{C}entral}]
+%    Sejam \((\Omega, \Im, P)\) espaço de probabilidade e \((X_j)\) familia de v.a.i. e identicamente ditribuidas com \(\mathbb{E}[X_j] = \mu\) e \(\var[X_j] = \sigma^2 >0\). Então,  
+%    \[\lim_{n\to \infty} \frac{\sum^n X_j- n\mu }{\sigma \sqrt{n}} = \mathcal{N}(0, 1). \]
+%\end{theorem}
+%\- \vspace{-0.3cm}\hrule 
+%
+%\begin{itemize}[label = \(\rightarrow\) \ ]
+%    \item[\(\rightarrow\) \ ] Sejam \(x_j := \) posição após \(j\) passos e \(\forall j \in \N, \ h \xi_j := x_j - x_{j-1}\). A familia \((\xi_j)\) de v.a. é independente e idênticamente distribuída.  
+%    \[\xi_j : (x_j) \to \{-1, 1\} \text{ com } \rho(\xi_j = \pm 1) = \frac{1}{2}. \]
+%    Além disso, \(\mathbb{E}[\xi_j] = \mu = 0\) e \(\var[\xi_j] = \sigma^2 = 1 = \sigma\). %O desplaçamento da partícula após de \(N\) passos é:  
+%    \demo{\begin{itemize}[label = ,left = -0.3cm]
+%        \item \textbf{Independência.} Sejam \(l\leq k\in \N\), \((\xi_{j_l})\subset (\xi_j)\) e \((a_l) \in \{-1,1\}^k\),  
+%        \- \vspace{-0.5cm}
+%        \[\rho(\xi_{j_1} = a_1, \ldots, \xi_{j_k}= a_{k}) =2^{N-k}\cdot 2^{-N} = 2^{-k} = \prod^k \rho(\xi_{j_l} = a_l) \]
+%        \item \textbf{Esperança.} \(\mathbb{E}[\xi_j] = (-1)\cdot \rho(\xi_j = -1) + (1)\cdot \rho(\xi_j = 1) = 0\). 
+%        \item \textbf{Variança.} \(\var[\xi_j] =  \mathbb{E}[\xi_j^2] = (-1)^2\cdot \rho(\xi_j = -1) + (1)^2\cdot \rho(\xi_j = 1) =1\).
+%    \end{itemize}}
+%    \item[\(\downarrow\) \ ] Das nossas concluções anteriores pra \(D = h^2/\tau\), temos \(h = \sqrt{{2Dt}/{N}}\), logo, o desplaçamento da partícula após de \(N\) passos é 
+%    \[x_{_N} = h \sum^N \xi_j = \sqrt{2Dt} \frac{1}{\sqrt{N}} \sum^N \xi_j. \] 
+%    Segue do \(\blacksquare\) \hyperlink{thmTLC}{(\emph{TLC})} que \(x_{_N} \overset{\rho}{\longrightarrow} \mathcal{N}(0, 2Dt)\). %O random walk se tornou continuous walk, também conhecido como \emph{Brownian motion}.  
+%\end{itemize}
+%
+%\- \hrule
+%\begin{definition}
+%    Seja \((\Omega, \Im, P)\) espaço de probabilidade. Um \emph{proceso estocástico} é uma familia \((X(t))\) de v.a., usualmente indexada pelo tempo, \(t \in [0,\infty)\). 
+%\end{definition}
+%\begin{definition}
+%    O \emph{movimento browniano} é um proceso estocástico \((W(t))\) tal que:  
+%    \begin{enumerate}[label = (B\arabic{enumi}), left = 1cm]
+%        \item Começa no origem, \(W(0)= 0\). 
+%        \item \(W : t \mapsto W(t, \omega)\) continua quasi-sempre.
+%        \item Incrementos independentes, se \(0 \leq t_1 < t_2 < \cdots < t_n\), então a familia de v.a. \((W(t_j) - W(t_{j-1}))\) é independente.
+%        \item Pra cada \(0 \leq s < t \), \(W(s) - W(t) \sim \mathcal{N}(0, t-s)\).  
+%    \end{enumerate}    
+%\end{definition}
+%
+%\- \vspace{-0.5cm}\hrule 
+%
+%\begin{itemize}[label = \(\downarrow\) \ ]
+%    \item Fazendo \(D =1/2\), o feito até agora não é outra coisa que a construção do movimento browniano $1$-dimensional estándar como o límite de passeios aleatorios. 
+%    \item O problema satisfaz a equação do calor e sua solução bém dada pela familia de distribuções normais na solução fundamental da mesma equação. 
+%\end{itemize}
